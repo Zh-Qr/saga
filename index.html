@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#79354a">
+  <meta name="description" content="SAGA turns frozen video generators into perception-in-the-loop systems for controllable surgical video generation. Explore the method, instrument-motion visualizations and SurgControl-Bench results.">
+  <meta property="og:title" content="SAGA · Perception-in-the-Loop Video Generation">
+  <meta property="og:description" content="A Surgical Agentic Generation Architecture. Frozen generators, observed outcomes, feedback-driven control.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zh-qr.github.io/saga/">
+  <meta property="og:image" content="https://zh-qr.github.io/saga/assets/SAGA-poster.jpg"><meta property="og:image:alt" content="SAGA project film title"><meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="SAGA: A Surgical Agentic Generation Architecture for Perception-in-the-Loop Controllable Video Generation">
+  <meta name="citation_author" content="Qirui Zhong">
+  <meta name="citation_author" content="Juncheng Wang">
+  <meta name="citation_author" content="Shujun Wang">
+  <meta name="citation_author" content="Cheng Xue">
+  <meta name="citation_arxiv_id" content="2611.37029">
+  <title>SAGA · Perception-in-the-Loop Video Generation</title>
+  <link rel="canonical" href="https://zh-qr.github.io/saga/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js" defer></script>
+  <script src="results-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#main" aria-label="SAGA home">SAGA<span class="wordmark-mark" aria-hidden="true">⌁</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#visualizations">Visualizations</a><a href="#results">Results</a><a href="#benchmark">Benchmark</a>
+      </nav>
+      <a class="header-paper" data-resource="paper" href="https://arxiv.org/abs/2611.37029" target="_blank" rel="noopener noreferrer">Read the paper</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="paper-title">
+      <div class="hero-kicker"><span>COMPUTER VISION / SURGICAL VIDEO GENERATION</span><span id="venue" hidden></span></div>
+      <div class="hero-heading">
+        <div class="hero-monogram" aria-hidden="true">SAGA<span>⌁</span></div>
+        <h1 id="paper-title" aria-label="SAGA: A Surgical Agentic Generation Architecture for Perception-in-the-Loop Controllable Video Generation">A Surgical Agentic<br class="desktop-break"> Generation Architecture<span>for Perception-in-the-Loop<br class="desktop-break"> Controllable Video Generation</span></h1>
+      </div>
+      <div id="authors" class="authors"><span>Qirui Zhong<sup>1</sup></span><span>Juncheng Wang<sup>2</sup></span><span>Shujun Wang<sup>2</sup></span><span>Cheng Xue<sup>1,†</sup></span></div>
+      <div id="affiliations" class="affiliations"><span>1 Southeast University</span> · <span>2 Hong Kong Polytechnic University</span><div>† Corresponding author</div></div>
+      <div class="hero-bottom">
+        <p class="hero-description">Frozen video generators.<br><strong>Observed outcomes. Better control.</strong></p>
+        <div class="resource-links">
+          <a class="button button-primary" data-resource="paper" href="https://arxiv.org/abs/2611.37029" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper</a>
+          <a class="button" href="#project-video">Project video</a>
+        </div>
+      </div>
+
+      <figure class="reference-hero">
+        <div class="reference-topline"><span class="eyebrow">OBSERVED INSTRUMENT MOTION</span><span class="reference-label">Real surgical data · TAPIR estimates</span></div>
+        <div class="hero-reference-grid">
+          <button class="figure-zoom" data-zoom="assets/references/gt_01-cover.webp" data-caption="Real surgical reference · video48" aria-label="Expand video48 instrument-motion reference"><img src="assets/references/gt_01-cover.webp" alt="Real surgical frame from video48 with an estimated instrument-patch trajectory." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button>
+          <button class="figure-zoom" data-zoom="assets/references/gt_02-cover.webp" data-caption="Real surgical reference · video76" aria-label="Expand video76 instrument-motion reference"><img src="assets/references/gt_02-cover.webp" alt="Real surgical frame from video76 with an estimated instrument-patch trajectory." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button>
+          <button class="figure-zoom" data-zoom="assets/references/gt_03-cover.webp" data-caption="Real surgical reference · video80" aria-label="Expand video80 instrument-motion reference"><img src="assets/references/gt_03-cover.webp" alt="Real surgical frame from video80 with an estimated instrument-patch trajectory." width="1920" height="1350" decoding="async"><span class="zoom-hint">View full size</span></button>
+        </div>
+        <figcaption><span>video48</span><span>video76</span><span>video80</span></figcaption>
+      </figure>
+      <div class="hero-caption"><p><strong>Perception starts with observed motion.</strong> Real surgical reference frames with estimated tracks; green shows the full recorded path and magenta its observed prefix.</p><a class="underlined" href="#visualizations">Inspect the keyframes</a></div>
+    </section>
+
+    <section class="abstract-section section" id="abstract">
+      <div class="container split-section">
+        <div class="section-intro"><p class="eyebrow">THE IDEA</p><h2>Generation,<br><em>with feedback.</em></h2><p>Decoupling video synthesis<br>from perception-driven control.</p></div>
+        <div class="abstract-copy">
+          <h3>Abstract</h3>
+          <p>Recent advances in video generation provide new opportunities for surgical video synthesis, yet controllable surgical video generation remains challenging due to the stochastic nature of generative models and the strict requirements on instrument manipulation and surgical consistency. Existing approaches typically follow an open-loop paradigm, assuming that generated videos faithfully execute the given motion commands, which may lead to visually plausible but uncontrollable surgical motions.</p>
+          <p>In this work, we propose <strong>SAGA</strong>, a <strong>S</strong>urgical <strong>A</strong>gentic <strong>G</strong>eneration <strong>A</strong>rchitecture for perception-in-the-loop controllable video generation. SAGA decouples frozen video synthesis from perception-driven control through an agent that coordinates state estimation, verification, refinement, and cross-segment feedback. Goal gating separates motion requirements from structural ranking, while observed outcomes guide subsequent commands without generator training.</p>
+          <p>We further introduce <strong>SurgControl-Bench</strong>, a benchmark that jointly evaluates responsiveness to trajectory inputs, image-space geometric consistency, and instrument appearance consistency. Experiments across four frozen generator families characterize the effects and trade-offs of search, verification, refinement and feedback. Independent TAPIR evaluation shows lower endpoint error with best-of-six selection across all four hosts, while DINOv2 measurements and geometric diagnostics characterize verification trade-offs and refinement gains on the shared evaluation set.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-film-section section container" id="project-video" aria-labelledby="project-video-title">
+      <div class="section-heading"><div><p class="eyebrow">PROJECT VIDEO</p><h2 id="project-video-title">The complete story,<br><em>in one film.</em></h2></div><p class="section-deck">An overview of the architecture, controllable generation, and experimental findings.</p></div>
+      <div class="project-film-frame" id="project-video-slot">
+        <div class="project-video-placeholder" id="project-video-placeholder" hidden><span class="film-monogram" aria-hidden="true">SAGA<span>⌁</span></span><p class="film-label">PROJECT FILM</p><p>Main video coming soon</p></div>
+        <video id="main-project-video" src="assets/videos/saga-web.mp4" poster="assets/SAGA-poster.jpg" controls playsinline preload="none" aria-label="SAGA main project video"></video>
+      </div>
+    </section>
+
+    <section class="section container" id="method">
+      <div class="section-heading"><div><p class="eyebrow">METHOD</p><h2>Observe. Verify. Refine.<br><em>Then re-aim.</em></h2></div><p class="section-deck">A perception and decision-making layer around a frozen trajectory-conditioned video generator.</p></div>
+      <figure class="paper-figure overview-figure"><button class="figure-zoom" data-zoom="assets/figures/overview2.webp" data-caption="SAGA architecture overview" aria-label="Expand SAGA architecture overview"><img src="assets/figures/overview2.webp" loading="lazy" alt="SAGA framework: a frozen generator samples candidates; CoTracker2 and tool masks support verification and refinement; accepted segments update the state for re-tracking and re-aiming." width="2400" height="1379" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><strong>SAGA overview.</strong> Motion-based goal gating and structural ranking play separate roles. Accepted outcomes update the state for the next command. The optional semantic branch is disabled in the main-table experiments.</figcaption></figure>
+      <div class="method-stages">
+        <article><span class="stage-line"></span><h3>Perceive the outcome</h3><p>Track realized instrument motion and estimate tool masks from generated frames.</p></article>
+        <article><span class="stage-line"></span><h3>Verify candidates</h3><p>Apply a relative goal gate, then rank admitted candidates by tool structure and image-plane geometry.</p></article>
+        <article><span class="stage-line"></span><h3>Refine and re-aim</h3><p>Revisit the retained execution and use observed state to update subsequent segment commands.</p></article>
+      </div>
+      <details class="teaser-details" open><summary>From open-loop generation to SAGA <span>Conceptual teaser</span></summary><figure class="paper-figure"><button class="figure-zoom" data-zoom="assets/figures/teaser1.webp" data-caption="From open-loop generation to SAGA" aria-label="Expand conceptual teaser"><img src="assets/figures/teaser1.webp" loading="lazy" alt="Comparison of open-loop failure modes and SAGA: explicit trajectory guidance, tool structure and image-plane geometric checks, and feedback between segments." width="2400" height="1348" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption>Explicit motion guidance, checks of instrument structure, and closed-loop correction address three linked challenges in controllable surgical video generation.</figcaption></figure></details>
+    </section>
+
+    <section class="visualizations-section section" id="visualizations"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">VISUALIZATIONS</p><h2>Instrument motion,<br><em>frame by frame.</em></h2></div><p class="section-deck">Three real surgical sequences make the relationship between image content and estimated motion visible.</p></div>
+      <div class="reference-legend"><span><i class="legend-reference"></i>Full recorded reference</span><span><i class="legend-observed"></i>Observed prefix</span><span><i class="legend-endpoint">★</i>Recorded endpoint</span></div>
+        <article class="reference-case">
+          <div class="case-heading"><h3>video48 <span>Real surgical reference</span></h3><p>Source frames 14077–14117 · 41 frames at 25 fps</p></div>
+          <div class="keyframe-grid"><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_01-start.webp" data-caption="video48 · start · 0.00 s" aria-label="Expand video48 start keyframe"><img src="assets/references/gt_01-start.webp" loading="lazy" alt="Start frame of real surgical reference video48, with estimated instrument-patch motion." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>Start</span><span>0.00 s</span></figcaption></figure><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_01-middle.webp" data-caption="video48 · middle · 0.80 s" aria-label="Expand video48 middle keyframe"><img src="assets/references/gt_01-middle.webp" loading="lazy" alt="Middle frame of real surgical reference video48, with estimated instrument-patch motion." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>Middle</span><span>0.80 s</span></figcaption></figure><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_01-end.webp" data-caption="video48 · end · 1.60 s" aria-label="Expand video48 end keyframe"><img src="assets/references/gt_01-end.webp" loading="lazy" alt="End frame of real surgical reference video48, with estimated instrument-patch motion." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>End</span><span>1.60 s</span></figcaption></figure></div>
+        </article>
+        <article class="reference-case">
+          <div class="case-heading"><h3>video76 <span>Real surgical reference</span></h3><p>Source frames 22335–22375 · 41 frames at 25 fps</p></div>
+          <div class="keyframe-grid"><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_02-start.webp" data-caption="video76 · start · 0.00 s" aria-label="Expand video76 start keyframe"><img src="assets/references/gt_02-start.webp" loading="lazy" alt="Start frame of real surgical reference video76, with estimated instrument-patch motion." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>Start</span><span>0.00 s</span></figcaption></figure><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_02-middle.webp" data-caption="video76 · middle · 0.80 s" aria-label="Expand video76 middle keyframe"><img src="assets/references/gt_02-middle.webp" loading="lazy" alt="Middle frame of real surgical reference video76, with estimated instrument-patch motion." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>Middle</span><span>0.80 s</span></figcaption></figure><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_02-end.webp" data-caption="video76 · end · 1.60 s" aria-label="Expand video76 end keyframe"><img src="assets/references/gt_02-end.webp" loading="lazy" alt="End frame of real surgical reference video76, with estimated instrument-patch motion." width="854" height="600" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>End</span><span>1.60 s</span></figcaption></figure></div>
+        </article>
+        <article class="reference-case">
+          <div class="case-heading"><h3>video80 <span>Real surgical reference</span></h3><p>Source frames 29717–29757 · 41 frames at 25 fps</p></div>
+          <div class="keyframe-grid"><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_03-start.webp" data-caption="video80 · start · 0.00 s" aria-label="Expand video80 start keyframe"><img src="assets/references/gt_03-start.webp" loading="lazy" alt="Start frame of real surgical reference video80, with estimated instrument-patch motion." width="1920" height="1350" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>Start</span><span>0.00 s</span></figcaption></figure><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_03-middle.webp" data-caption="video80 · middle · 0.80 s" aria-label="Expand video80 middle keyframe"><img src="assets/references/gt_03-middle.webp" loading="lazy" alt="Middle frame of real surgical reference video80, with estimated instrument-patch motion." width="1920" height="1350" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>Middle</span><span>0.80 s</span></figcaption></figure><figure class="keyframe"><button class="figure-zoom" data-zoom="assets/references/gt_03-end.webp" data-caption="video80 · end · 1.60 s" aria-label="Expand video80 end keyframe"><img src="assets/references/gt_03-end.webp" loading="lazy" alt="End frame of real surgical reference video80, with estimated instrument-patch motion." width="1920" height="1350" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><span>End</span><span>1.60 s</span></figcaption></figure></div>
+        </article>
+      <p class="reference-caption">Tracks are TAPIR estimates of the mean position of five fixed queries on one instrument patch. Green and magenta describe the same recorded sequence: its full path and the prefix up to each frame. These images show real dataset footage.</p>
+      <figure class="paper-figure observed-paths"><button class="figure-zoom" data-zoom="assets/references/observed-paths.svg" data-caption="Estimated motion paths · origins aligned" aria-label="Expand estimated motion-path plots"><img src="assets/references/observed-paths.svg" loading="lazy" alt="Estimated paths for video48, video76 and video80, with aligned origins and a common pixel scale."><span class="zoom-hint">View full size</span></button><figcaption><strong>Recorded motion in a common coordinate system.</strong> Paths use the 832 × 480 reference coordinates with origins aligned for display. Open circles mark the first frame; filled squares mark the last. Vertical coordinates increase downward, following image coordinates.</figcaption></figure>
+    </div></section>
+
+    <section class="section results-section container" id="results">
+      <div class="section-heading"><div><p class="eyebrow">EXPERIMENTAL RESULTS</p><h2>Better control.<br><em>Measured independently.</em></h2></div><p class="section-deck">CoTracker2 supplies agent feedback. TAPIR and DINOv2 evaluate outputs after the policy decisions are fixed.</p></div>
+      <div class="evaluation-strip"><div><strong>160</strong><span>shared surgical clips</span></div><div><strong>80</strong><span>source videos · Cholec80</span></div><div><strong>4</strong><span>frozen generator families</span></div><div><strong>0</strong><span>generator updates at inference</span></div></div>
+      <div class="results-title-row"><div><h3>Mean endpoint error</h3><p>Single versus final Ref. configuration · TAPIR · pixels · lower is better</p></div><span class="chart-key"><i></i>Single <i></i>+ Ref.</span></div>
+      <div class="endpoint-chart" id="endpoint-chart" role="img" aria-label="Mean TAPIR endpoint error: WAN 58.4 to 22.2 pixels, Tora 32.3 to 7.5, DragAnything 15.5 to 5.1, ImageConductor 22.9 to 4.0."></div>
+      <p class="chart-footnote">Reported reductions are relative to Single within each host, on the same 160 clips. Single averages six seeds. Ver. and Ref. use matched total candidate counts.</p>
+
+      <div class="table-heading"><div><h3>Cross-host quantitative comparison</h3><p>Inspect the cumulative search, verification, and refinement configurations.</p></div></div>
+      <div class="table-controls"><div class="segmented-control" id="table-hosts" role="group" aria-label="Quantitative table host filter"><button class="active" data-table-host="all" aria-pressed="true">All hosts</button><button data-table-host="WAN" aria-pressed="false">WAN2.2</button><button data-table-host="Tora" aria-pressed="false">Tora</button><button data-table-host="DA" aria-pressed="false">DragAnything</button><button data-table-host="IC" aria-pressed="false">ImageConductor</button></div><label class="checkbox-label"><input type="checkbox" id="show-diagnostics"> Show geometric diagnostics</label></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Cross-host result table, horizontally scrollable"><table id="results-table"><caption class="sr-only">SurgControl-Bench cross-host results from the current manuscript</caption><thead id="results-head"><tr><th scope="col">Host</th><th scope="col">Policy</th><th scope="col">Goal ↓</th><th scope="col">S10 ↑</th><th scope="col">S20 ↑</th><th scope="col">ΔDINO ↑</th><th scope="col">RCM ↓</th></tr></thead><tbody id="results-body"><tr><th scope="row">WAN2.2</th><td>Single</td><td>58.4</td><td>2.2</td><td>9.4</td><td>—</td><td>0.032</td></tr><tr><th scope="row">WAN2.2</th><td>+ Bo6</td><td>28.8</td><td>11.9</td><td>36.3</td><td>+0.0036</td><td>0.033</td></tr><tr><th scope="row">WAN2.2</th><td>+ Ver.</td><td>30.2</td><td>10.6</td><td>32.5</td><td>+0.0039</td><td>0.030</td></tr><tr class="final-row"><th scope="row">WAN2.2</th><td>+ Ref.</td><td>22.2</td><td>25.0</td><td>52.5</td><td>+0.0045</td><td>0.028</td></tr><tr><th scope="row">Tora</th><td>Single</td><td>32.3</td><td>13.9</td><td>41.5</td><td>—</td><td>0.020</td></tr><tr><th scope="row">Tora</th><td>+ Bo6</td><td>13.6</td><td>54.4</td><td>80.6</td><td>+0.0034</td><td>0.020</td></tr><tr><th scope="row">Tora</th><td>+ Ver.</td><td>15.1</td><td>40.0</td><td>78.8</td><td>+0.0176</td><td>0.019</td></tr><tr class="final-row"><th scope="row">Tora</th><td>+ Ref.</td><td>7.5</td><td>66.9</td><td>100.0</td><td>+0.0213</td><td>0.013</td></tr><tr><th scope="row">DragAnything</th><td>Single</td><td>15.5</td><td>38.2</td><td>75.9</td><td>—</td><td>0.016</td></tr><tr><th scope="row">DragAnything</th><td>+ Bo6</td><td>6.4</td><td>83.1</td><td>98.1</td><td>+0.0035</td><td>0.016</td></tr><tr><th scope="row">DragAnything</th><td>+ Ver.</td><td>9.6</td><td>58.8</td><td>95.6</td><td>+0.0081</td><td>0.012</td></tr><tr class="final-row"><th scope="row">DragAnything</th><td>+ Ref.</td><td>5.1</td><td>95.0</td><td>100.0</td><td>+0.0121</td><td>0.011</td></tr><tr><th scope="row">ImageConductor</th><td>Single</td><td>22.9</td><td>17.6</td><td>52.6</td><td>—</td><td>0.051</td></tr><tr><th scope="row">ImageConductor</th><td>+ Bo6</td><td>9.3</td><td>60.0</td><td>96.3</td><td>+0.0031</td><td>0.049</td></tr><tr><th scope="row">ImageConductor</th><td>+ Ver.</td><td>11.3</td><td>41.3</td><td>92.5</td><td>+0.0064</td><td>0.046</td></tr><tr class="final-row"><th scope="row">ImageConductor</th><td>+ Ref.</td><td>4.0</td><td>95.0</td><td>100.0</td><td>+0.0096</td><td>0.038</td></tr></tbody></table></div>
+      <p class="table-note">Goal: TAPIR endpoint error (px). S10/S20: visibility-aware success at 10/20 px (%). ΔDINO: paired first-frame tool-ROI similarity change relative to Single. RCM: width-normalized image-plane axis–pivot residual. Arrow symbols indicate the preferred direction.</p>
+      <div class="result-insight"><span class="insight-label">READING THE RESULTS</span><p><strong>Verification introduces a measurable trade-off.</strong> Compared with goal-only Bo6, Ver. improves appearance and axis–pivot consistency, while increasing endpoint error on all four hosts. Refinement revisits that retained execution under matched candidate counts.</p></div>
+      <div class="result-figures"><figure class="paper-figure"><button class="figure-zoom" data-zoom="assets/figures/closed_vs_open.webp" data-caption="Closed-loop versus matched open-loop rollout" aria-label="Expand closed-loop results"><img src="assets/figures/closed_vs_open.webp" loading="lazy" alt="Bar chart of final TAPIR goal error for matched open and closed four-segment rollouts across four hosts." width="2400" height="1395" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><strong>State feedback across segments.</strong> Current-manuscript four-segment rollouts report 43–76% lower final TAPIR error, with matched sampling budgets within each host.</figcaption></figure><figure class="paper-figure"><button class="figure-zoom" data-zoom="assets/figures/scaling.webp" data-caption="Candidate-budget scaling" aria-label="Expand candidate-budget scaling results"><img src="assets/figures/scaling.webp" loading="lazy" alt="TAPIR goal error decreases as the tested candidate count grows from one to six for each frozen host." width="2400" height="1720" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption><strong>Computation at test time.</strong> Increasing the tested candidate budget from one to six reduces mean goal error. Fits summarize this tested range.</figcaption></figure></div>
+    </section>
+
+    <section class="benchmark-section section" id="benchmark"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">SURGCONTROL-BENCH</p><h2>Beyond visual<br><em>plausibility.</em></h2></div><p class="section-deck">A benchmark for command response, image-space geometry, and instrument appearance.</p></div>
+      <figure class="paper-figure benchmark-figure"><button class="figure-zoom" data-zoom="assets/figures/benchmark.webp" data-caption="SurgControl-Bench evaluation protocol" aria-label="Expand benchmark evaluation protocol"><img src="assets/figures/benchmark.webp" loading="lazy" alt="SurgControl-Bench evaluation of motion following, tool integrity, geometric diagnostics and first-frame appearance similarity." width="2400" height="575" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption>Evaluation readers are separated from agent decisions: TAPIR assesses motion; DINOv2 measures tool-region appearance; geometric proxies supply complementary diagnostics.</figcaption></figure>
+      <div class="benchmark-axes"><article><span class="axis-symbol" aria-hidden="true">⌁</span><h3>Command response</h3><p>Endpoint error, visibility-aware success, and response to paired trajectory inputs.</p></article><article><span class="axis-symbol" aria-hidden="true">⊙</span><h3>Geometric consistency</h3><p>Camera motion, following error, depth variation, tool fragmentation, and image-plane axis–pivot residual.</p></article><article><span class="axis-symbol" aria-hidden="true">▧</span><h3>Instrument appearance</h3><p>Tool-ROI DINOv2 similarity relative to the initial frame, evaluated on fixed outputs.</p></article></div>
+      <details class="diagnostics-details"><summary>Inspect paired-command and camera-motion diagnostics</summary><figure class="paper-figure small-figure"><button class="figure-zoom" data-zoom="assets/figures/ControlGain.webp" data-caption="Motion response and camera-motion diagnostics" aria-label="Expand ControlGain diagnostics"><img src="assets/figures/ControlGain.webp" loading="lazy" alt="ControlGain from TAPIR tracks plotted against the camera-to-observed-motion magnitude ratio." width="2400" height="1960" decoding="async"><span class="zoom-hint">View full size</span></button><figcaption>ControlGain measures response separation under paired commands. Following errors and endpoint success assess alignment with those commands.</figcaption></figure></details>
+      <p class="scope-note">Scope: automated motion, appearance, and image-plane geometry measurements. These results do not establish clinical utility or physical RCM compliance.</p>
+    </div></section>
+
+    </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="#main">SAGA<span class="wordmark-mark" aria-hidden="true">⌁</span></a><p>Perception-in-the-Loop Controllable Video Generation</p><a href="mailto:qiruizhong@seu.edu.cn">Contact</a><a href="#main">Back to top</a></div></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-caption"><div class="dialog-toolbar"><span id="figure-dialog-caption"></span><button class="button" id="close-figure" aria-label="Close expanded figure">Close <span aria-hidden="true">×</span></button></div><div class="dialog-image"><img id="expanded-figure" alt=""></div></dialog>
+  <div id="notification" class="notification" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript-notice">Enable JavaScript for result-table filters and expanded figures. The paper, abstract and static visualizations are available above.</div></noscript>
+</body>
+</html>
