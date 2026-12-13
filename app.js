@@ -1,6 +1,7 @@
 /* Buildless, offline-compatible project page. No framework, analytics or external requests. */
 (() => {
   'use strict';
+  document.documentElement.classList.add('js');
   const config = window.SAGA_CONFIG || {};
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -65,8 +66,8 @@
     if (config.authors?.some(author => author.corresponding)) { const line = document.createElement('div'); line.textContent = '† Corresponding author'; container.append(line); }
     container.hidden = false;
   }
-  // The homepage has exactly one video slot, activated when its final source is supplied.
   const projectVideo = $('#main-project-video');
+  const playDemo = $('#play-demo');
   const projectVideoUrl = safeUrl(config.projectVideoUrl);
   const projectPosterUrl = safeUrl(config.projectVideoPoster);
   if (projectVideoUrl) {
@@ -74,8 +75,23 @@
     if (projectPosterUrl) projectVideo.poster = projectPosterUrl;
     projectVideo.hidden = false;
     $('#project-video-placeholder').hidden = true;
+    playDemo.hidden = false;
   } else { projectVideo.hidden = true; $('#project-video-placeholder').hidden = false; }
+  playDemo.addEventListener('click', async () => {
+    try {
+      await projectVideo.play();
+    } catch {
+      playDemo.hidden = true;
+      projectVideo.focus();
+    }
+  });
+  projectVideo.addEventListener('play', () => {
+    if (document.activeElement === playDemo) projectVideo.focus({ preventScroll: true });
+    playDemo.hidden = true;
+  });
+  projectVideo.addEventListener('ended', () => { playDemo.hidden = false; });
   projectVideo.addEventListener('error', () => {
+    playDemo.hidden = true;
     notify('The project video could not be loaded. Please check its source file.');
   });
   document.addEventListener('visibilitychange', () => {
@@ -137,7 +153,6 @@
         if (index === 0) { const cell = document.createElement('th'); cell.scope = 'rowgroup'; cell.rowSpan = groupRows.length; cell.className = 'host-cell'; cell.textContent = hosts[host]; tr.append(cell); }
         const policy = document.createElement('th'); policy.scope = 'row';
         policy.textContent = { Single: 'Single', Bo6: '+ Bo6', Ver: '+ Ver.', Ref: '+ Ref.' }[row.policy];
-        if (row.policy === 'Ref') { const badge = document.createElement('span'); badge.className = 'policy-badge'; badge.textContent = 'SAGA'; policy.append(badge); }
         tr.append(policy);
         for (const [key, , precision] of activeColumns) {
           const cell = document.createElement('td');
@@ -167,13 +182,18 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { document.body.style.overflow = ''; lastFigureButton?.focus(); });
 
+  const navigationLinks = $$('.site-header nav a');
+  const navigationSections = $$('section[id]').filter(section =>
+    navigationLinks.some(link => link.hash === `#${section.id}`),
+  );
   let scheduled = false;
   function updateNavigation() {
     scheduled = false;
-    const sections = ['abstract', 'method', 'visualizations', 'results', 'benchmark'];
     let current = '';
-    for (const id of sections) if ($(`#${id}`).getBoundingClientRect().top < 160) current = id;
-    $$('.site-header nav a').forEach(link => {
+    for (const section of navigationSections) {
+      if (section.getBoundingClientRect().top < 135) current = section.id;
+    }
+    navigationLinks.forEach(link => {
       const active = link.hash === `#${current}`;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
